@@ -50,6 +50,15 @@ Keep a **scan log** (signal, counts, verdict) so the user can tell a quiet codeb
 
 Done when every catalog signal has a count or a stated reason it does not apply, and every rule-like agent-doc line is a candidate or has a reason it is not.
 
+**Architecture rules belong to `archmyrules`.**
+When an archmyrules model exists, drop every candidate of kind layer boundary, module boundary or module cycle, and build none, also when the user named one.
+In the pattern catalog these are the rows "Layer boundaries" and "No barrel re-export cycles" where the cycle is between modules.
+The model is the path `codemyrules` hands over, else the first git-tracked `.md` file with the line `<!-- archmyrules:model -->` alone on its line (after trimming) and, before `<!-- /archmyrules:model -->`, a ```json block that parses with `"archmyrules": 1`; check `docs/architecture.md` first.
+A doc that only mentions the markers in prose or a code span does not count.
+The model's `status` does not matter: a draft still means archmyrules owns these rules.
+Say so in one report line: "Architecture rules (layers, module boundaries, module cycles) left to archmyrules: its model owns them."
+This applies in standalone runs too.
+
 ## 3. Check the general rules
 
 Go through [`general-rules.md`](general-rules.md) family by family.

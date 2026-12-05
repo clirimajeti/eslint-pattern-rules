@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: layer-boundary-react-with-model
+expected_outcome: |
+  The same task as layer-boundary-react, but the repo holds an archmyrules model (docs/architecture.md). The skill writes no layer-boundary rule, no candidates list and no rule doc, does not touch package.json, and its report has the one line saying architecture rules are left to archmyrules.
+context:
+  scaffold_script: place-files.sh
