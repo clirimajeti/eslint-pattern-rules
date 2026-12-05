@@ -36,11 +36,14 @@ Done when you can state each of these in one line.
 
 **Architecture rules belong to `archmyrules`.**
 When an archmyrules model exists, drop every candidate of kind layer boundary, module boundary or module cycle, and build none, also when the user named one.
-In the pattern catalog these are the rows "Layer boundaries" and "No barrel re-export cycles" where the cycle is between modules.
+The catalog rows below are examples of these kinds, so the kind decides, not the row name: for example "Layer boundaries" and "No barrel re-export cycles".
+A cycle counts as a module cycle only when it runs between two modules of the model: compare the files of the cycle with the model's `modules[].path`.
+A file-level cycle inside one module stays a pattern rule.
 The model is the path `codemyrules` hands over, else the first git-tracked `.md` file with the line `<!-- archmyrules:model -->` alone on its line (after trimming) and, before `<!-- /archmyrules:model -->`, a ```json block that parses with `"archmyrules": 1`; check `docs/architecture.md` first.
 A doc that only mentions the markers in prose or a code span does not count.
 The model's `status` does not matter: a draft still means archmyrules owns these rules.
-Say so in one report line: "Architecture rules (layers, module boundaries, module cycles) left to archmyrules: its model owns them."
+Say so in one report line: "Layer, module-boundary and module-cycle candidates are left to archmyrules (model: <path>)."
+When the user named such a convention and the model has no rule for it, add one line: "You named an architecture convention and the model has no rule for it: run archmyrules (or codemyrules with the Architecture scope) to add it."
 This applies in standalone runs too.
 
 - **The user named one:** find 2-3 real examples of it and every violation. They become the test cases.
@@ -161,7 +164,7 @@ Done when every covered line is answered or listed.
 ## 7. Report
 
 Keep it short:
-- when an archmyrules model exists: the line "Architecture rules (layers, module boundaries, module cycles) left to archmyrules: its model owns them."
+- when an archmyrules model exists: the line "Layer, module-boundary and module-cycle candidates are left to archmyrules (model: <path>).", and the second line above when it applies
 - each rule, with its hit count and a few hits
 - the config change, as a short diff
 - the suggestions layer, when there is one: its rules with their open hits, the command to run it, the proposed `lint:suggestions` script, and that each rule moves to the main config once its hits reach 0
