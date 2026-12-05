@@ -39,7 +39,7 @@ When an archmyrules model exists, drop every candidate of kind layer boundary, m
 The catalog rows below are examples of these kinds, so the kind decides, not the row name: for example "Layer boundaries" and "No barrel re-export cycles".
 A cycle counts as a module cycle only when it runs between two modules of the model: compare the files of the cycle with the model's `modules[].path`.
 A file-level cycle inside one module stays a pattern rule.
-The model is the path `codemyrules` hands over, else the first git-tracked `.md` file with the line `<!-- archmyrules:model -->` alone on its line (after trimming) and, before `<!-- /archmyrules:model -->`, a ```json block that parses with `"archmyrules": 1`; check `docs/architecture.md` first.
+The model is the path `codemyrules` hands over, else the first `.md` file git knows or would track (not ignored) with the line `<!-- archmyrules:model -->` alone on its line (after trimming) and, before `<!-- /archmyrules:model -->`, a ```json block that parses with `"archmyrules": 1`; check `docs/architecture.md` first.
 A doc that only mentions the markers in prose or a code span does not count.
 The model's `status` does not matter: a draft still means archmyrules owns these rules.
 Say so in one report line: "Layer, module-boundary and module-cycle candidates are left to archmyrules (model: <path>)."
