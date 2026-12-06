@@ -59,6 +59,7 @@ The model is the path `codemyrules` hands over, else the first `.md` file git kn
 A doc that only mentions the markers in prose or a code span does not count.
 The model's `status` does not matter: a draft still means archmyrules owns these rules.
 Say so in one report line: "Layer, module-boundary and module-cycle candidates are left to archmyrules (model: <path>)."
+A convention handed to archmyrules (below) needs no such line: the report says what archmyrules built for it instead.
 
 When the user named such a convention, hand it to archmyrules, unless codemyrules drives the run (it hands architecture to archmyrules itself):
 - Ask first, in one `AskUserQuestion`: "<the convention> is an architecture rule. Hand it to archmyrules, which builds it from <model path> with the linter or architecture tool the project already runs?" Options: **Hand it to archmyrules (Recommended)** and **Skip it**.
