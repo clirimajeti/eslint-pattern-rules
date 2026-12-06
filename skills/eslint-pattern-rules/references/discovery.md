@@ -59,6 +59,7 @@ The model is the path `codemyrules` hands over, else the first `.md` file git kn
 A doc that only mentions the markers in prose or a code span does not count.
 The model's `status` does not matter: a draft still means archmyrules owns these rules.
 Say so in one report line: "Layer, module-boundary and module-cycle candidates are left to archmyrules (model: <path>)."
+Write that line word for word, also when the report explains the same reason in its own words.
 When the user named such a convention and the model has no rule for it, add one line: "You named an architecture convention and the model has no rule for it: run archmyrules (or codemyrules with the Architecture scope) to add it."
 This applies in standalone runs too.
 
