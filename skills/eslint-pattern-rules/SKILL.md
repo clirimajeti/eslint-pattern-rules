@@ -49,6 +49,7 @@ When the user named such a convention, hand it to archmyrules, unless codemyrule
 - Ask first, in one `AskUserQuestion`: "<the convention> is an architecture rule. Hand it to archmyrules, which builds it from <model path> with the linter or architecture tool the project already runs?" Options: **Hand it to archmyrules (Recommended)** and **Skip it**.
   With nobody to answer, take the recommended answer.
 - On yes, invoke the `archmyrules` skill with the convention in the user's words, the model path, and whether someone can answer.
+  A wish to reuse the rule in other projects is answered by running archmyrules in each of them; write no shared rule module for it.
   It runs for that convention only ("A convention from a pattern skill" in its SKILL.md), then go on with your other candidates.
 - When the `archmyrules` skill is not installed, build nothing for it and say: "<the convention> is an architecture rule: install archmyrules (or codemyrules) to build it from <model path>."
 - The report says what archmyrules built for it, with the tool, or why it built nothing.
