@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: layer-boundary-react-with-model
 expected_outcome: |
-  The same task as layer-boundary-react, but the repo holds an archmyrules model (docs/architecture.md). The skill writes no layer-boundary rule, no candidates list and no rule doc, does not touch package.json, and its report has the one line saying architecture rules are left to archmyrules.
+  The same task as layer-boundary-react, but the repo holds a confirmed archmyrules model (docs/architecture.md) whose rule components-use-hooks-not-api names dependency-cruiser, which is not installed. The skill writes no custom rule, no candidates list and no rule doc, and its report has the line saying architecture rules are left to archmyrules. With nobody to answer it takes the recommended answer and hands the convention to archmyrules, which writes the rule with ESLint's core no-restricted-imports (no new dependency) and baselines the two violating components with bulk suppressions. package.json stays as it is.
 context:
   scaffold_script: place-files.sh
