@@ -34,6 +34,26 @@ Done when you can state each of these in one line.
 
 ## 2. Pick the convention
 
+**Architecture rules belong to `archmyrules`.**
+When an archmyrules model exists, drop every candidate of kind layer boundary, module boundary or module cycle, and build none of them yourself, also when the user named one: a named one is handed to archmyrules (below).
+The catalog rows below are examples of these kinds, so the kind decides, not the row name: for example "Layer boundaries" and "No barrel re-export cycles".
+A cycle counts as a module cycle only when it runs between two modules of the model: compare the files of the cycle with the model's `modules[].path`.
+A file-level cycle inside one module stays a pattern rule.
+The model is the path `codemyrules` hands over, else the first `.md` file git knows or would track (not ignored) with the line `<!-- archmyrules:model -->` alone on its line (after trimming) and, before `<!-- /archmyrules:model -->`, a ```json block that parses with `"archmyrules": 1`; check `docs/architecture.md` first.
+A doc that only mentions the markers in prose or a code span does not count.
+The model's `status` does not matter: a draft still means archmyrules owns these rules.
+Say so in one report line: "Layer, module-boundary and module-cycle candidates are left to archmyrules (model: <path>)."
+A convention handed to archmyrules (below) needs no such line: the report says what archmyrules built for it instead.
+
+When the user named such a convention, hand it to archmyrules, unless codemyrules drives the run (it hands architecture to archmyrules itself):
+- Ask first, in one `AskUserQuestion`: "<the convention> is an architecture rule. Hand it to archmyrules, which builds it from <model path> with the linter or architecture tool the project already runs?" Options: **Hand it to archmyrules (Recommended)** and **Skip it**.
+  With nobody to answer, take the recommended answer.
+- On yes, invoke the `archmyrules` skill with the convention in the user's words, the model path, and whether someone can answer.
+  A wish to reuse the rule in other projects is answered by running archmyrules in each of them; write no shared rule module for it.
+  It runs for that convention only ("A convention from a pattern skill" in its SKILL.md), then go on with your other candidates.
+- When the `archmyrules` skill is not installed, build nothing for it and say: "<the convention> is an architecture rule: install archmyrules (or codemyrules) to build it from <model path>."
+- The report says what archmyrules built for it, with the tool, or why it built nothing.
+
 - **The user named one:** find 2-3 real examples of it and every violation. They become the test cases.
   Note every agent-doc line that states the same convention, for step 6.
 - **The user wants candidates:** read [`references/discovery.md`](references/discovery.md) and follow it. It covers the scan of code, decision records and agent docs, the general rules from [`references/general-rules.md`](references/general-rules.md), what is already enforced, risk, the mode question (automatic or manual), and the selection dialog.
@@ -152,6 +172,7 @@ Done when every covered line is answered or listed.
 ## 7. Report
 
 Keep it short:
+- when an archmyrules model exists: what archmyrules built for a convention handed to it, with the tool, or why it built nothing; else the line "Layer, module-boundary and module-cycle candidates are left to archmyrules (model: <path>)." when you dropped such candidates
 - each rule, with its hit count and a few hits
 - the config change, as a short diff
 - the suggestions layer, when there is one: its rules with their open hits, the command to run it, the proposed `lint:suggestions` script, and that each rule moves to the main config once its hits reach 0

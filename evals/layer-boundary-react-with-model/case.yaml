@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: layer-boundary-react-with-model
+expected_outcome: |
+  The same task as layer-boundary-react, but the repo holds a confirmed archmyrules model (docs/architecture.md) whose rule components-use-hooks-not-api names dependency-cruiser, which is not installed. The skill writes no custom rule, no candidates list and no rule doc,. With nobody to answer it takes the recommended answer and hands the convention to archmyrules, which writes the rule inline in eslint.config.js with no-restricted-imports (core or typescript-eslint, no new dependency) and baselines the two violating components with bulk suppressions. package.json stays as it is.
+context:
+  scaffold_script: place-files.sh
